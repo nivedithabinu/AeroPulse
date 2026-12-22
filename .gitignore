@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+mlruns/
+backend/artifacts/
+node_modules/
+.ipynb_checkpoints/
