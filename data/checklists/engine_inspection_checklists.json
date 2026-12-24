@@ -1,0 +1,99 @@
+[
+    {
+        "id": "CHK-T24-S2",
+        "sensor": "s2",
+        "component": "LPC Outlet Temperature (T24)",
+        "risk_keywords": "s2 s2_roll_mean s2_roll_std LPC outlet temperature compressor heating efficiency",
+        "severity_threshold": 643.0,
+        "checklist": [
+            "Verify T24 thermocouple harness continuity and connector seating.",
+            "Inspect low-pressure compressor (LPC) blades for fouling, erosion, or foreign object damage (FOD).",
+            "Check variable bleed valve (VBV) schedule and actuator response for airflow mismatch.",
+            "Compare T24 trend against s3 (HPC outlet) and s4 (LPT outlet) to isolate compressor vs. combustor shift."
+        ]
+    },
+    
+    {
+        "id": "CHK-T30-S3",
+        "sensor": "s3",
+        "component": "HPC Outlet Temperature (T30)",
+        "risk_keywords": "s3 s3_roll_mean s3_roll_std HPC outlet temperature high pressure compressor degradation",
+        "severity_threshold": 1595.0,
+        "checklist": [
+            "Perform borescope inspection of high-pressure compressor (HPC) stages for tip-clearance wear.",
+            "Inspect high-pressure turbine (HPT) cooling bleed seals and compressor discharge pressure lines.",
+            "Verify variable stator vane (VSV) rigging and feedback sensor calibration.",
+            "Flag engine for shortened inspection interval if s3_roll_mean exceeds baseline by > 10 R."
+        ]
+    },
+    
+    {
+        "id": "CHK-T50-S4",
+        "sensor": "s4",
+        "component": "LPT Outlet Temperature (T50)",
+        "risk_keywords": "s4 s4_roll_mean s4_roll_std LPT outlet temperature exhaust gas turbine overheating",
+        "severity_threshold": 1420.0,
+        "checklist": [
+            "Inspect low-pressure turbine (LPT) nozzle guide vanes and rotor blades for thermal distress.",
+            "Check fuel nozzle flow distribution and combustor liner hot streaks.",
+            "Verify exhaust gas temperature (EGT) thermocouple ring for drift or open circuits.",
+            "Cross-check s4 rise with s11 (static pressure at HPC outlet) to confirm turbine efficiency loss."
+        ]
+    },
+    
+    {
+        "id": "CHK-NRc-S9",
+        "sensor": "s9",
+        "component": "Corrected Core Speed (NRc)",
+        "risk_keywords": "s9 s9_roll_mean s9_roll_std core speed NRc rotor RPM imbalance spool",
+        "severity_threshold": 9070.0,
+        "checklist": [
+            "Inspect core spool bearings and review oil debris monitoring (ODM) / magnetic chip detector logs.",
+            "Check high-pressure rotor vibration spectra for synchronous imbalance spikes.",
+            "Verify N2 speed pickup sensor gap and wiring integrity.",
+            "Compare corrected core speed (s9) against physical core speed (s14) for ambient correction drift."
+        ]
+    },
+    
+    {
+        "id": "CHK-Ps30-S11",
+        "sensor": "s11",
+        "component": "HPC Outlet Static Pressure (Ps30)",
+        "risk_keywords": "s11 s11_roll_mean s11_roll_std static pressure Ps30 HPC stall margin surge bleed",
+        "severity_threshold": 48.0,
+        "checklist": [
+            "Pressure-test compressor discharge bleed ducts and check for gasket or clamp leaks.",
+            "Inspect Ps30 sense line for moisture, coking, or partial blockage.",
+            "Review stall-margin trend alongside s12 (ratio of fuel flow to Ps30).",
+            "Schedule HPC water wash if fouling is suspected and borescope shows deposits."
+        ]
+    },
+    
+    {
+        "id": "CHK-BPR-S15",
+        "sensor": "s15",
+        "component": "Bypass Ratio (BPR)",
+        "risk_keywords": "s15 s15_roll_mean s15_roll_std bypass ratio BPR fan duct airflow leak",
+        "severity_threshold": 8.48,
+        "checklist": [
+            "Inspect fan blades, outlet guide vanes (OGVs), and bypass duct acoustic liners for damage.",
+            "Check core cowl and fan duct seals for air leakage.",
+            "Review thrust-specific fuel consumption trend alongside s20 and s21 coolant bleeds.",
+            "Verify nacelle anti-ice and cabin bleed valves are closing fully when commanded."
+        ]
+    },
+    
+    {
+        "id": "CHK-GEN-RUL",
+        "sensor": "general",
+        "component": "General High-Risk RUL Triage (< 25 cycles)",
+        "risk_keywords": "critical RUL low remaining useful life grounding maintenance triage schedule",
+        "severity_threshold": 25.0,
+        "checklist": [
+            "Place engine on watch list and schedule immediate borescope & oil sample analysis.",
+            "Pull last 15 flight cycles of sensor telemetry to confirm trend persistence (not a single-cycle spike).",
+            "Verify whether predicted RUL drops below the operator safety buffer (e.g., 20 cycles).",
+            "Prepare spare engine/shop-visit work order if multiple top SHAP sensors exceed thresholds."
+        ]
+    }
+]
