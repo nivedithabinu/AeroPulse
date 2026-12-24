@@ -27,7 +27,7 @@ def training(window: int = 15, max_rul: int = 125, n_estimators: int = 300, lear
     # Loading and preprocessing using shared module
     train_df, test_df, rul_df = loadFD001()
     train_df = addClippedRUL(train_df, max_rul=max_rul)
-    activeSensors = getActiveSensors(activeSensors)
+    activeSensors = getActiveSensors(train_df)
     
     train_features = rollingFeatures(train_df, activeSensors, window=window)
     test_features = rollingFeatures(test_df, activeSensors, window=window)
@@ -44,7 +44,7 @@ def training(window: int = 15, max_rul: int = 125, n_estimators: int = 300, lear
     y_value = train_features.iloc[value_index]["RUL"]
     
     # Official test set: Score only the last recorded style per engine
-    last_test = train_features.groupby("unit_id").last().reset_index()
+    last_test = test_features.groupby("unit_id").last().reset_index()
     
     X_test = last_test[featureColumns]
     y_test = rul_df["RUL"].clip(upper=max_rul).values
