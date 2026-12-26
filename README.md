@@ -46,27 +46,6 @@ While multivariate sensor telemetry (temperatures, pressures, fan speeds, flow r
 - **Grounded, API-key-free retrieval:** Uses a lightweight **NumPy TF-IDF + cosine similarity** index over local inspection checklists so maintenance briefs are tied to concrete checklist items without requiring external LLM API keys or GPU hosting.
 - **Structured brief generation (experimental):** Pairs the deterministic copilot with a separate **QLoRA fine-tuning pipeline** (`Qwen/Qwen2.5-1.5B-Instruct`) that formats telemetry, triage severity, risk drivers, and retrieved checklists into standardized work-order briefs.
 
-## Table of contents
-
-- [Problem statement & project overview](#problem-statement--project-overview)
-- [Project at a glance](#project-at-a-glance)
-- [What the system does](#what-the-system-does)
-- [Highlights](#highlights)
-- [System architecture](#system-architecture)
-- [Repository map](#repository-map)
-- [Data and feature engineering](#data-and-feature-engineering)
-- [Modeling approach](#modeling-approach)
-- [Grounded maintenance copilot](#grounded-maintenance-copilot)
-- [LoRA brief-generation experiment](#lora-brief-generation-experiment)
-- [Application interface](#application-interface)
-- [API reference](#api-reference)
-- [Getting started](#getting-started)
-- [Running the project](#running-the-project)
-- [Experiment and artifact regeneration](#experiment-and-artifact-regeneration)
-- [Evaluation and metrics](#evaluation-and-metrics)
-- [Project status and known limitations](#project-status-and-known-limitations)
-- [Acknowledgments and data](#acknowledgments-and-data)
-
 ## Project at a glance
 
 | Area | Implementation |
