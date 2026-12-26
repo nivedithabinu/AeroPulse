@@ -331,7 +331,7 @@ Start FastAPI locally (or use `https://aeropulse-yqtr.onrender.com/docs`) for in
 ### Example RAG brief request
 
 ```bash
-curl -X POST "[https://aeropulse-yqtr.onrender.com/rag/brief](https://aeropulse-yqtr.onrender.com/rag/brief)" \
+curl -X POST "https://aeropulse-yqtr.onrender.com/rag/brief" \
   -H "Content-Type: application/json" \
   -d '{"predicted_rul":8.4,"top_shap_features":["s3_roll_mean","s2_roll_mean","s9_roll_mean"],"top_k":3}'
 ```
@@ -428,10 +428,10 @@ The backend listens on `http://127.0.0.1:8000` by default.
 Useful checks:
 
 ```text
-[http://127.0.0.1:8000/](http://127.0.0.1:8000/)
-[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-[http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
-[http://127.0.0.1:8000/metadata](http://127.0.0.1:8000/metadata)
+http://127.0.0.1:8000/
+http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/health
+http://127.0.0.1:8000/metadata
 ```
 
 ### Start React
@@ -448,7 +448,7 @@ Open the URL printed by Vite (normally `http://localhost:5173`).
 To point the frontend at another backend:
 
 ```powershell
-$env:VITE_API_URL="[http://127.0.0.1:8000](http://127.0.0.1:8000)"
+$env:VITE_API_URL="http://127.0.0.1:8000"
 npm run dev
 ```
 
